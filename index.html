@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Shreeji Jansari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #080714;
+            --bg2: #0e0b1f;
+            --card: rgba(255,255,255,0.04);
+            --card-border: rgba(255,255,255,0.08);
+            --card-hover: rgba(255,255,255,0.07);
+            --accent: #a78bfa;
+            --accent2: #38bdf8;
+            --pink: #f472b6;
+            --text: #f1f0ff;
+            --muted: #8b87a8;
+            --nav-w: 72px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            position: fixed; left: 0; top: 0;
+            height: 100vh; width: var(--nav-w);
+            background: rgba(8,7,20,0.95);
+            backdrop-filter: blur(20px);
+            display: flex; flex-direction: column;
+            align-items: center; padding: 28px 0;
+            z-index: 1000;
+            border-right: 1px solid var(--card-border);
+        }
+
+        .nav-logo {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800; font-size: 16px;
+            color: white; margin-bottom: 36px;
+            flex-shrink: 0;
+        }
+
+        .nav-items { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+        .nav-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            background: transparent;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+            position: relative;
+        }
+        .nav-icon:hover { background: var(--card); border-color: var(--card-border); transform: scale(1.05); }
+        .nav-icon.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 20px rgba(167,139,250,0.35); }
+        .nav-icon .tooltip {
+            position: absolute; left: 60px; top: 50%; transform: translateY(-50%);
+            background: rgba(20,16,40,0.95); border: 1px solid var(--card-border);
+            padding: 6px 12px; border-radius: 8px; font-size: 12px;
+            white-space: nowrap; pointer-events: none; opacity: 0;
+            transition: opacity 0.2s; font-family: 'DM Sans', sans-serif;
+        }
+        .nav-icon:hover .tooltip { opacity: 1; }
+
+        /* ─── PAGE LAYOUT ─── */
+        .page {
+            display: none; margin-left: var(--nav-w);
+            padding: 60px 72px; min-height: 100vh;
+            animation: fadeUp 0.5s ease-out;
+        }
+        .page.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── TYPOGRAPHY ─── */
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 36px; font-weight: 700;
+            color: #f1f0ff;
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px; font-weight: 700;
+            text-align: center;
+            color: #f1f0ff;
+            letter-spacing: -0.3px;
+            margin-bottom: 14px;
+        }
+
+        .section-sub {
+            font-size: 15px; color: var(--muted);
+            text-align: center; margin-bottom: 52px;
+            line-height: 1.7;
+        }
+
+        /* ─── SECTION WRAPPER ─── */
+        .section-block {
+            margin-bottom: 100px;
+        }
+
+        /* ─── DIVIDER ─── */
+        .section-divider {
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+            margin-bottom: 100px;
+        }
+
+        /* ─── CARDS ─── */
+        .glass-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(167,139,250,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* ─── HOME: HERO ─── */
+        .hero {
+            display: grid; grid-template-columns: 1fr 380px;
+            gap: 80px; align-items: center;
+            padding: 40px 0 0 0;
+            min-height: 80vh;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(167,139,250,0.12);
+            border: 1px solid rgba(167,139,250,0.25);
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 13px; color: var(--accent);
+            font-weight: 500; margin-bottom: 24px;
+        }
+        .hero-eyebrow::before { content: '●'; font-size: 8px; color: #4ade80; }
+
+        .hero-content h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 44px; font-weight: 700;
+            line-height: 1.2; margin-bottom: 24px;
+            color: #f1f0ff;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content p {
+            font-size: 16px; color: var(--muted);
+            line-height: 1.9; margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .btn-group { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+
+        .btn {
+            padding: 12px 26px; border: none; border-radius: 10px;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            text-decoration: none; transition: all 0.25s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            box-shadow: 0 4px 20px rgba(167,139,250,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(167,139,250,0.45); }
+        .btn-outline {
+            background: transparent; color: var(--text);
+            border: 1px solid var(--card-border);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        .stats-row { display: flex; gap: 44px; flex-wrap: wrap; }
+        .stat-num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: var(--accent2); }
+        .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+        /* Hero Visual */
+        .hero-visual { position: relative; }
+        .floating-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px; padding: 28px;
+            backdrop-filter: blur(20px);
+            animation: float 7s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+        .card-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.25);
+            padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; color: var(--accent2); font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .card-big { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--accent2); margin-bottom: 6px; }
+        .card-label { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+        .mini-bars { display: flex; gap: 5px; align-items: flex-end; height: 70px; margin-bottom: 12px; }
+        .mbar {
+            flex: 1; background: linear-gradient(to top, var(--accent), var(--accent2));
+            border-radius: 4px 4px 0 0; opacity: 0.8;
+        }
+        .mbar-labels { display: flex; gap: 5px; }
+        .mbar-lbl { flex: 1; font-size: 9px; color: var(--muted); text-align: center; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+        .badge {
+            background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.2);
+            padding: 4px 10px; border-radius: 6px; font-size: 11px; color: var(--accent);
+        }
+
+        /* ─── WHY SECTION ─── */
+        .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+        .why-card {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 16px; padding: 36px 28px;
+            text-align: center; transition: all 0.3s ease;
+        }
+        .why-card:hover { border-color: rgba(167,139,250,0.4); background: var(--card-hover); transform: translateY(-6px); }
+        .why-icon-wrap {
+            width: 60px; height: 60px; border-radius: 16px; margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center; font-size: 26px;
+        }
+        .why-card h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+        .why-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+        /* ─── COMPETENCIES ─── */
+        .comp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .comp-card {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 26px;
+            transition: all 0.3s ease;
+        }
+        .comp-card:hover { border-color: rgba(56,189,248,0.35); transform: translateY(-3px); }
+        .comp-head {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 18px;
+        }
+        .comp-head-icon { font-size: 20px; }
+        .comp-head-title { font-weight: 600; font-size: 14px; color: var(--accent2); }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.2);
+            padding: 5px 12px; border-radius: 20px; font-size: 12px; color: var(--accent);
+        }
+
+        /* ─── PROJECTS ─── */
+        .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .proj-card {
+            background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(56,189,248,0.05));
+            border: 1px solid var(--card-border); border-radius: 18px;
+            padding: 36px; display: flex; flex-direction: column;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .proj-card:hover { border-color: rgba(56,189,248,0.4); transform: translateY(-8px); box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
+        .proj-icon { font-size: 38px; margin-bottom: 18px; }
+        .proj-card h3 { font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+        .proj-card p { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; flex-grow: 1; }
+        .proj-link { color: var(--accent2); font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; transition: gap 0.2s; }
+        .proj-link:hover { gap: 10px; }
+
+        /* ─── EXPERIENCE ─── */
+        .exp-item {
+            background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(56,189,248,0.05));
+            border: 1px solid var(--card-border); border-radius: 16px;
+            padding: 32px 36px 32px 52px; margin-bottom: 24px;
+            transition: all 0.3s ease; position: relative;
+        }
+        .exp-item::before {
+            content: ''; position: absolute; left: 20px; top: 36px;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+        }
+        .exp-item:hover { border-color: rgba(56,189,248,0.35); transform: translateX(8px); }
+        .exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+        .exp-role { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+        .exp-company { font-size: 14px; color: var(--accent2); font-weight: 600; margin-top: 3px; }
+        .exp-period {
+            font-size: 12px; color: var(--muted);
+            background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.2);
+            padding: 5px 13px; border-radius: 20px; white-space: nowrap;
+        }
+        .exp-loc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+        .exp-desc { font-size: 14px; color: #b0adcc; line-height: 1.8; margin-bottom: 16px; }
+        .exp-list { list-style: none; margin-bottom: 18px; }
+        .exp-list li { font-size: 13px; color: #b0adcc; padding-left: 22px; position: relative; margin-bottom: 8px; line-height: 1.6; }
+        .exp-list li::before { content: '✓'; position: absolute; left: 0; color: var(--accent2); font-weight: bold; }
+
+        /* ─── LANGUAGES ─── */
+        .lang-wrap {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 18px; padding: 50px;
+            margin-bottom: 0;
+        }
+        .lang-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+        .lang-card {
+            background: rgba(167,139,250,0.07); border: 1px solid rgba(167,139,250,0.15);
+            border-radius: 12px; padding: 24px; text-align: center;
+            transition: all 0.3s ease;
+        }
+        .lang-card:hover { border-color: var(--accent2); background: rgba(56,189,248,0.08); }
+        .lang-flag { font-size: 28px; margin-bottom: 10px; }
+        .lang-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+        .lang-level { font-size: 12px; color: var(--muted); }
+
+        /* ─── CTA ─── */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(56,189,248,0.08));
+            border: 1px solid rgba(56,189,248,0.25); border-radius: 20px;
+            padding: 60px 50px; text-align: center; margin-bottom: 80px;
+        }
+        .cta-section h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 16px; color: #f1f0ff; letter-spacing: -0.3px; }
+        .cta-section p { font-size: 15px; color: var(--muted); margin-bottom: 30px; line-height: 1.7; }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            text-align: center; padding: 36px 0;
+            border-top: 1px solid var(--card-border);
+            color: var(--muted); font-size: 13px;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
+        .footer-links a { color: var(--accent2); text-decoration: none; font-weight: 500; font-size: 13px; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--pink); }
+
+        /* ─── ABOUT PAGE ─── */
+        .about-hero {
+            display: grid; grid-template-columns: 300px 1fr;
+            gap: 64px; align-items: start;
+            padding: 20px 0 80px;
+        }
+        .profile-wrap { position: sticky; top: 60px; }
+        .profile-avatar {
+            width: 260px; height: 260px;
+            background: linear-gradient(135deg, rgba(167,139,250,0.25), rgba(56,189,248,0.2));
+            border: 2px solid rgba(167,139,250,0.3);
+            border-radius: 28px; display: flex; align-items: center;
+            justify-content: center; font-size: 90px; margin-bottom: 24px;
+        }
+        .profile-meta { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px; }
+        .profile-meta-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+        .profile-meta-row:last-child { margin-bottom: 0; }
+        .meta-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+        .meta-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+        .meta-val { font-size: 13px; color: var(--text); font-weight: 500; }
+
+        .about-text h2 { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700; margin-bottom: 24px; color: #f1f0ff; letter-spacing: -0.3px; }
+        .about-text p { font-size: 15px; color: #b0adcc; line-height: 1.9; margin-bottom: 20px; }
+        .about-text .highlight { color: var(--accent); font-weight: 600; }
+
+        .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 30px 0; }
+        .hl-box {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 20px;
+            display: flex; align-items: center; gap: 14px;
+            transition: border-color 0.25s;
+        }
+        .hl-box:hover { border-color: rgba(167,139,250,0.35); }
+        .hl-icon {
+            width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+        }
+        .hl-box h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+        .hl-box p { font-size: 12px; color: var(--muted); margin: 0; }
+
+        /* About: Timeline */
+        .about-timeline { margin-top: 60px; }
+        .timeline-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 32px; color: var(--text); }
+        .tl-item {
+            display: flex; gap: 24px; margin-bottom: 28px;
+        }
+        .tl-dot-wrap { display: flex; flex-direction: column; align-items: center; }
+        .tl-dot { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); flex-shrink: 0; margin-top: 4px; }
+        .tl-line { width: 2px; background: var(--card-border); flex: 1; margin-top: 6px; }
+        .tl-body {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 24px 28px; flex: 1; margin-bottom: 8px;
+            transition: border-color 0.25s;
+        }
+        .tl-body:hover { border-color: rgba(167,139,250,0.3); }
+        .tl-year { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+        .tl-role { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+        .tl-org { font-size: 13px; color: var(--accent2); margin-bottom: 10px; }
+        .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+        /* About: certs */
+        .cert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 40px; }
+        .cert-card {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 18px 20px;
+            display: flex; align-items: center; gap: 12px;
+            transition: all 0.25s ease;
+        }
+        .cert-card:hover { border-color: rgba(167,139,250,0.3); transform: translateY(-2px); }
+        .cert-icon { font-size: 22px; flex-shrink: 0; }
+        .cert-name { font-size: 13px; font-weight: 600; }
+
+        /* ─── SKILLS PAGE ─── */
+        .skills-page-header { padding: 20px 0 64px; }
+        .skill-sections { display: flex; flex-direction: column; gap: 60px; }
+        .skill-section-title {
+            font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700;
+            color: var(--accent2); margin-bottom: 28px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .skill-section-title::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, var(--card-border), transparent);
+        }
+        .skills-bar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .skill-bar-card {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 22px 24px;
+            transition: border-color 0.25s;
+        }
+        .skill-bar-card:hover { border-color: rgba(167,139,250,0.3); }
+        .skill-bar-top { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .skill-bar-name { font-weight: 600; font-size: 14px; }
+        .skill-bar-pct { font-size: 13px; color: var(--accent2); font-weight: 600; }
+        .pbar { width: 100%; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+        .pbar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; }
+
+        .skill-tools-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+        .tool-card {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 22px 16px;
+            text-align: center; transition: all 0.3s ease;
+        }
+        .tool-card:hover { border-color: rgba(167,139,250,0.35); transform: translateY(-4px); }
+        .tool-icon { font-size: 28px; margin-bottom: 10px; }
+        .tool-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .tool-level { font-size: 11px; color: var(--muted); }
+
+        .soft-skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+        .soft-chip {
+            background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.18);
+            border-radius: 12px; padding: 16px 18px;
+            display: flex; align-items: center; gap: 12px;
+            transition: all 0.25s ease;
+        }
+        .soft-chip:hover { border-color: var(--accent); background: rgba(167,139,250,0.14); }
+        .soft-chip-icon { font-size: 18px; }
+        .soft-chip-text { font-size: 13px; font-weight: 500; }
+
+        /* ─── CONTACT PAGE ─── */
+        /* ─── CONTACT PAGE ─── */
+        .contact-intro { margin-bottom: 48px; }
+        .contact-intro h3 {
+            font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+            margin-bottom: 10px; color: var(--text);
+        }
+        .contact-intro p { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 560px; }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 860px;
+        }
+        .contact-card {
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 16px; padding: 26px 28px;
+            display: flex; align-items: center; gap: 20px;
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            border-color: rgba(167,139,250,0.45);
+            background: var(--card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.28);
+        }
+        .cc-icon {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--pink), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; flex-shrink: 0;
+        }
+        .cc-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 5px; font-weight: 600; }
+        .cc-value { font-size: 15px; color: var(--text); font-weight: 500; }
+        .cc-value a { color: var(--accent2); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .cc-value a:hover { color: var(--pink); }
+
+        /* ─── PROJECT DETAIL ─── */
+        .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent2); cursor: pointer; font-weight: 600; margin-bottom: 32px; font-size: 13px; text-decoration: none; transition: gap 0.2s; }
+        .back-link:hover { gap: 10px; }
+        .project-hero {
+            background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(56,189,248,0.08));
+            border: 1px solid rgba(167,139,250,0.2); border-radius: 20px;
+            padding: 56px 48px; text-align: center; margin-bottom: 64px;
+        }
+        .project-hero-icon { font-size: 52px; margin-bottom: 18px; }
+        .project-hero h1 { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 700; margin-bottom: 14px; color: #f1f0ff; letter-spacing: -0.3px; }
+        .project-hero p { font-size: 16px; color: var(--muted); }
+        .proj-detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 60px; margin-bottom: 80px; }
+        .proj-detail-main h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 18px; }
+        .proj-detail-main p { font-size: 14px; color: #b0adcc; line-height: 1.85; margin-bottom: 20px; }
+        .proj-detail-main h3 { color: var(--accent2); font-size: 17px; margin-bottom: 14px; margin-top: 24px; }
+        .proj-detail-main ul { color: #b0adcc; line-height: 2.1; padding-left: 20px; font-size: 14px; }
+        .proj-sidebar { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 30px; height: fit-content; }
+        .detail-row { margin-bottom: 26px; }
+        .detail-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 10px; font-weight: 600; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .hero, .proj-detail-grid { grid-template-columns: 1fr; gap: 40px; }
+            .contact-cards { grid-template-columns: 1fr; }
+            .about-hero { grid-template-columns: 1fr; }
+            .profile-wrap { position: static; }
+            .profile-avatar { width: 200px; height: 200px; font-size: 70px; }
+            .why-grid, .comp-grid, .skills-bar-grid, .soft-skills-grid { grid-template-columns: 1fr 1fr; }
+            .skill-tools-grid, .lang-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            .navbar { height: 60px; width: 100%; flex-direction: row; padding: 0 20px; justify-content: center; gap: 10px; }
+            .nav-logo { margin-bottom: 0; margin-right: 10px; }
+            .nav-items { flex-direction: row; gap: 4px; }
+            .page { margin-left: 0; padding: 80px 24px 30px; }
+            .hero-content h1 { font-size: 40px; }
+            .why-grid, .comp-grid, .proj-grid, .about-highlights, .cert-grid, .soft-skills-grid { grid-template-columns: 1fr; }
+            .skill-tools-grid, .lang-grid { grid-template-columns: repeat(2,1fr); }
+            .skills-bar-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar">
+    <div class="nav-logo">SJ</div>
+    <div class="nav-items">
+        <div class="nav-icon active" onclick="showPage('home')">🏠<span class="tooltip">Home</span></div>
+        <div class="nav-icon" onclick="showPage('about')">👤<span class="tooltip">About</span></div>
+        <div class="nav-icon" onclick="showPage('skills')">⭐<span class="tooltip">Skills</span></div>
+        <div class="nav-icon" onclick="showPage('projects')">📁<span class="tooltip">Projects</span></div>
+        <div class="nav-icon" onclick="showPage('contact')">📧<span class="tooltip">Contact</span></div>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<div id="home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero section-block">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Open to Full-Time Roles · 2026 Graduate</div>
+            <h1>Computer Science Graduate with a Business Mindset</h1>
+            <p>
+                <strong style="color:var(--accent)">Shreeji Jansari</strong> — B.Tech CS (Business Systems) graduate from Ganpat University
+                with hands-on internship experience at Vnnovate Solution.
+                I build technical solutions, analyse complex problems, and collaborate across teams to deliver real results.
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="showPage('projects')">👁️ View Projects</button>
+                <button class="btn btn-outline" onclick="showPage('contact')">✉️ Get In Touch</button>
+                <a href="#" class="btn btn-outline" onclick="downloadResume(event)">📄 Resume</a>
+            </div>
+            <div class="stats-row">
+                <div class="stat"><div class="stat-num">100K+</div><div class="stat-lbl">Records Processed</div></div>
+                <div class="stat"><div class="stat-num">50%+</div><div class="stat-lbl">Efficiency Gained</div></div>
+                <div class="stat"><div class="stat-num">2+</div><div class="stat-lbl">Projects Shipped</div></div>
+                <div class="stat"><div class="stat-num">6+</div><div class="stat-lbl">Certifications</div></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card">
+                <div class="card-chip">📊 Live Stats</div>
+                <div class="card-big">100K+</div>
+                <div class="card-label">Records Processed at Vnnovate</div>
+                <div class="mini-bars">
+                    <div class="mbar" style="height:42%"></div>
+                    <div class="mbar" style="height:62%"></div>
+                    <div class="mbar" style="height:78%"></div>
+                    <div class="mbar" style="height:100%"></div>
+                    <div class="mbar" style="height:88%"></div>
+                </div>
+                <div class="mbar-labels">
+                    <div class="mbar-lbl">Dec</div><div class="mbar-lbl">Jan</div><div class="mbar-lbl">Feb</div>
+                    <div class="mbar-lbl">Mar</div><div class="mbar-lbl">Apr</div>
+                </div>
+                <div class="badge-row">
+                    <span class="badge">Python</span><span class="badge">SQL</span>
+                    <span class="badge">Power BI</span><span class="badge">Pandas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- WHY WORK WITH ME -->
+    <section class="section-block">
+        <h2 class="section-title">Why Work With Me?</h2>
+        <p class="section-sub">Three qualities I consistently bring to every team and project</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon-wrap" style="background:rgba(251,191,36,0.12)">⚡</div>
+                <h3>Analytical Problem Solver</h3>
+                <p>I break down complex problems systematically — whether that's working with large datasets, debugging logic, or identifying inefficiencies in a process.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon-wrap" style="background:rgba(244,114,182,0.12)">🤝</div>
+                <h3>Cross-Functional Collaborator</h3>
+                <p>Comfortable working with both technical and non-technical teams. I translate requirements clearly and keep stakeholders aligned throughout a project.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon-wrap" style="background:rgba(56,189,248,0.12)">🚀</div>
+                <h3>Delivers on Commitments</h3>
+                <p>From automating workflows to shipping web apps, I take ownership of my work end-to-end and consistently focus on outcomes that matter.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- CORE COMPETENCIES -->
+    <section class="section-block">
+        <h2 class="section-title">Core Competencies</h2>
+        <p class="section-sub">Technologies and methodologies I use to deliver quality work</p>
+        <div class="comp-grid">
+            <div class="comp-card">
+                <div class="comp-head"><span class="comp-head-icon">💻</span><span class="comp-head-title">Programming Languages</span></div>
+                <div class="tag-cloud">
+                    <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C++</span>
+                    <span class="tag">Java (Basic)</span><span class="tag">Next.js</span>
+                </div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-head"><span class="comp-head-icon">📊</span><span class="comp-head-title">Data & BI Tools</span></div>
+                <div class="tag-cloud">
+                    <span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Tableau</span>
+                    <span class="tag">Pandas</span><span class="tag">Chart.js</span>
+                </div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-head"><span class="comp-head-icon">🧠</span><span class="comp-head-title">Analytical Skills</span></div>
+                <div class="tag-cloud">
+                    <span class="tag">EDA</span><span class="tag">Data Analysis</span><span class="tag">Market Analysis</span>
+                    <span class="tag">Product Strategy</span>
+                </div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-head"><span class="comp-head-icon">🎨</span><span class="comp-head-title">Design & UX</span></div>
+                <div class="tag-cloud">
+                    <span class="tag">UI/UX Design</span><span class="tag">Web Speech API</span>
+                    <span class="tag">Dashboard Design</span><span class="tag">Figma</span>
+                </div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-head"><span class="comp-head-icon">🤝</span><span class="comp-head-title">Soft Skills</span></div>
+                <div class="tag-cloud">
+                    <span class="tag">Stakeholder Mgmt</span><span class="tag">Problem Solving</span>
+                    <span class="tag">Communication</span><span class="tag">Teamwork</span>
+                </div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-head"><span class="comp-head-icon">🛠️</span><span class="comp-head-title">Office & Admin Tools</span></div>
+                <div class="tag-cloud">
+                    <span class="tag">MS Excel</span><span class="tag">PowerPoint</span>
+                    <span class="tag">Word</span><span class="tag">Telly Software</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="section-block">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-sub">Selected work that demonstrates analytical thinking and technical execution</p>
+        <div class="proj-grid">
+            <div class="proj-card" onclick="showPage('voicebridge')">
+                <div class="proj-icon">🎤</div>
+                <h3>VoiceBridge</h3>
+                <p>Voice Automation Web App with 40+ languages, 100% client-side processing and privacy-first design. Real-time speech-to-text and text-to-speech with zero external APIs.</p>
+                <div>
+                    <span class="tag">Next.js</span><span class="tag" style="margin-left:6px">React</span>
+                    <span class="tag" style="margin-left:6px">Web Speech API</span>
+                </div>
+                <a class="proj-link" onclick="showPage('voicebridge')">View Details →</a>
+            </div>
+            <div class="proj-card" onclick="showPage('datamgmt')">
+                <div class="proj-icon">📊</div>
+                <h3>Data Management System</h3>
+                <p>Enterprise platform processing 100K+ records, automating deduplication to improve data quality by 50%+ with interactive KPI dashboards built in Power BI.</p>
+                <div>
+                    <span class="tag">Python</span><span class="tag" style="margin-left:6px">SQL</span>
+                    <span class="tag" style="margin-left:6px">Power BI</span>
+                </div>
+                <a class="proj-link" onclick="showPage('datamgmt')">View Details →</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- EXPERIENCE -->
+    <section class="section-block">
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-sub">Practical experience building real solutions in a professional environment</p>
+        <div class="exp-item">
+            <div class="exp-top">
+                <div>
+                    <div class="exp-role">Software & Data Intern</div>
+                    <div class="exp-company">Vnnovate Solution — Ahmedabad, Gujarat</div>
+                </div>
+                <div class="exp-period">Dec 2025 – Apr 2026</div>
+            </div>
+            <p class="exp-desc">Worked within a product and engineering team to improve data quality, automate manual workflows, and build tools to help the business make better decisions faster.</p>
+            <ul class="exp-list">
+                <li>Processed and cleaned 100K+ records using Python (Pandas), SQL, and Excel to improve overall data quality</li>
+                <li>Built an automated rule-based matching system (phone/email), reducing manual effort by 50%+</li>
+                <li>Created interactive dashboards using Chart.js, Power BI, and Tableau to track business KPIs</li>
+                <li>Optimised data processing pipelines to handle large-scale datasets more efficiently</li>
+                <li>Collaborated with cross-functional teams to translate business requirements into working technical solutions</li>
+            </ul>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Excel</span>
+                <span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Chart.js</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- LANGUAGES -->
+    <section class="section-block">
+        <div class="lang-wrap">
+            <h2 class="section-title" style="margin-bottom:14px">Languages</h2>
+            <p class="section-sub" style="margin-bottom:36px">Able to work and collaborate effectively across multilingual environments</p>
+            <div class="lang-grid">
+                <div class="lang-card"><div class="lang-flag">🇬🇧</div><div class="lang-name">English</div><div class="lang-level">Fluent</div></div>
+                <div class="lang-card"><div class="lang-flag">🇮🇳</div><div class="lang-name">Hindi</div><div class="lang-level">Native</div></div>
+                <div class="lang-card"><div class="lang-flag">🇮🇳</div><div class="lang-name">Gujarati</div><div class="lang-level">Native</div></div>
+                <div class="lang-card"><div class="lang-flag">🇫🇷</div><div class="lang-name">French</div><div class="lang-level">Basic</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Let's Build Something Together</h2>
+        <p>I'm open to roles across software development, analytics, product, or operations. If you think there's a fit — I'd love to have a conversation.</p>
+        <button class="btn btn-primary" onclick="showPage('contact')">Get In Touch 📧</button>
+    </section>
+
+    <div class="footer">
+        <p>© 2026 Shreeji Jansari · Developer & Problem Solver</p>
+        
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════ -->
+<div id="about" class="page">
+
+    <div class="about-hero">
+        <!-- Sidebar -->
+        <div class="profile-wrap">
+            <div class="profile-avatar">👨‍💻</div>
+            <div class="profile-meta">
+                <div class="profile-meta-row">
+                    <span class="meta-icon">🎓</span>
+                    <div><div class="meta-label">Degree</div><div class="meta-val">B.Tech CS with Business Systems</div></div>
+                </div>
+                <div class="profile-meta-row">
+                    <span class="meta-icon">🏛️</span>
+                    <div><div class="meta-label">University</div><div class="meta-val">Ganpat University, Mahesana</div></div>
+                </div>
+                <div class="profile-meta-row">
+                    <span class="meta-icon">📅</span>
+                    <div><div class="meta-label">Graduating</div><div class="meta-val">May 2026</div></div>
+                </div>
+                <div class="profile-meta-row">
+                    <span class="meta-icon">📍</span>
+                    <div><div class="meta-label">Location</div><div class="meta-val">Mahesana, Gujarat, India</div></div>
+                </div>
+                <div class="profile-meta-row">
+                    <span class="meta-icon">💼</span>
+                    <div><div class="meta-label">Experience</div><div class="meta-val">Software & Data Intern @ Vnnovate</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main text -->
+        <div class="about-text">
+            <h2>Hello, I'm Shreeji 👋</h2>
+            <p>
+                I'm a <span class="highlight">Computer Science graduate with a Business Systems specialisation</span>
+                from Ganpat University, Mahesana. I enjoy building things that solve real problems — whether
+                that's writing clean code, designing a product flow, or making sense of complex information.
+            </p>
+            <p>
+                During my internship at <span class="highlight">Vnnovate Solution in Ahmedabad</span>, I worked
+                across data, automation, and dashboard tooling — collaborating with a product and engineering
+                team to improve processes and deliver measurable results.
+            </p>
+            <p>
+                I also build for the web. My project <span class="highlight">VoiceBridge</span>
+                — a privacy-first, browser-based voice app supporting 40+ languages — reflects how I approach
+                engineering: with care for the end user and attention to detail.
+            </p>
+            <p>
+                I communicate across four languages (English, Hindi, Gujarati, French) and thrive in
+                collaborative environments where I can contribute technically and think strategically.
+                I'm open to roles across software, product, analytics, and operations.
+            </p>
+
+            <div class="about-highlights">
+                <div class="hl-box">
+                    <div class="hl-icon" style="background:rgba(167,139,250,0.15)">🧠</div>
+                    <div><h4>Analytical Thinking</h4><p>Data-driven decision-making and systematic problem solving</p></div>
+                </div>
+                <div class="hl-box">
+                    <div class="hl-icon" style="background:rgba(56,189,248,0.15)">📈</div>
+                    <div><h4>Product Strategy</h4><p>Converting user needs into scalable technical solutions</p></div>
+                </div>
+                <div class="hl-box">
+                    <div class="hl-icon" style="background:rgba(244,114,182,0.15)">🎨</div>
+                    <div><h4>Design Sensibility</h4><p>UI/UX certified — I care deeply about user experience</p></div>
+                </div>
+                <div class="hl-box">
+                    <div class="hl-icon" style="background:rgba(74,222,128,0.12)">🤝</div>
+                    <div><h4>Team Player</h4><p>Comfortable working across teams and translating requirements</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="about-timeline section-block">
+        <div class="timeline-title">My Journey</div>
+
+        <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-body">
+                <div class="tl-year">Dec 2025 – Apr 2026</div>
+                <div class="tl-role">Software & Data Intern</div>
+                <div class="tl-org">Vnnovate Solution · Ahmedabad</div>
+                <div class="tl-desc">Worked across data processing, automation, and dashboard tooling within a product and engineering team — improving workflows and collaborating cross-functionally to ship solutions at scale.</div>
+            </div>
+        </div>
+        <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-body">
+                <div class="tl-year">Project 2026</div>
+                <div class="tl-role">VoiceBridge — Voice Automation Web App</div>
+                <div class="tl-org">Personal Project</div>
+                <div class="tl-desc">Built a privacy-first, browser-based voice app supporting 40+ languages with 100% client-side processing using Next.js and the Web Speech API.</div>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-body">
+                <div class="tl-year">2022 – 2026</div>
+                <div class="tl-role">B.Tech Computer Science (Business Systems)</div>
+                <div class="tl-org">Ganpat University · Mahesana</div>
+                <div class="tl-desc">Studying CS with a business focus — covering software design, data analysis, product strategy, and market analysis alongside technical coursework.</div>
+            </div>
+        </div>
+
+        
+
+        <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-body">
+                <div class="tl-year">May 2022</div>
+                <div class="tl-role">Higher Secondary Education (Science)</div>
+                <div class="tl-org">J.M.Chaudhary · Mehsana, Gujarat</div>
+                <div class="tl-desc">Completed higher secondary education with a science stream, building a strong analytical and mathematical foundation.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section-block">
+        <div class="timeline-title">Certifications</div>
+        <div class="cert-grid">
+            <div class="cert-card"><div class="cert-icon">🎨</div><div class="cert-name">UI/UX Design</div></div>
+            <div class="cert-card"><div class="cert-icon">🐍</div><div class="cert-name">Python</div></div>
+            <div class="cert-card"><div class="cert-icon">☕</div><div class="cert-name">Basic Java</div></div>
+            <div class="cert-card"><div class="cert-icon">📒</div><div class="cert-name">Telly Software</div></div>
+            <div class="cert-card"><div class="cert-icon">📊</div><div class="cert-name">Power BI</div></div>
+            <div class="cert-card"><div class="cert-icon">🚀</div><div class="cert-name">Product Management FastTrack</div></div>
+        </div>
+    </div>
+
+    <div class="footer" style="margin-top:40px">
+        <p>© Shreeji Jansari</p>
+       
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SKILLS PAGE
+═══════════════════════════════════════════ -->
+<div id="skills" class="page">
+    <div class="skills-page-header">
+        <div class="page-title">Skills & Expertise</div>
+        <p style="color:var(--muted);font-size:15px;max-width:520px;line-height:1.7;margin-top:10px">
+            Built through academic study, a professional internship, and self-driven learning — here's a transparent look at what I can do.
+        </p>
+    </div>
+
+    <div class="skill-sections">
+
+        <!-- Programming -->
+        <div>
+            <div class="skill-section-title">💻 Programming Languages</div>
+            <div class="skills-bar-grid">
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Python</span><span class="skill-bar-pct">85%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:85%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Pandas, data cleaning, automation, analysis</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">SQL</span><span class="skill-bar-pct">88%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:88%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Queries, joins, aggregation, deduplication logic</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">C++</span><span class="skill-bar-pct">80%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:80%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Data structures, algorithms, software design</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Java</span><span class="skill-bar-pct">70%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:70%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">OOP fundamentals, certified basic-level</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Next.js / React</span><span class="skill-bar-pct">72%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:72%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Built VoiceBridge app with Next.js and Web Speech API</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">HTML/CSS/JS</span><span class="skill-bar-pct">80%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:80%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Frontend design, responsive layouts, UI/UX</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data & BI Tools -->
+        <div>
+            <div class="skill-section-title">📊 Data & BI Tools</div>
+            <div class="skills-bar-grid">
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Microsoft Excel</span><span class="skill-bar-pct">88%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:88%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Pivot tables, VLOOKUP, data validation, analysis</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Power BI</span><span class="skill-bar-pct">82%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:82%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">KPI dashboards, DAX, data models, certified</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Tableau</span><span class="skill-bar-pct">78%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:78%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Interactive visualizations and business dashboards</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Pandas</span><span class="skill-bar-pct">84%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:84%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">DataFrame operations, cleaning, EDA at scale</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Chart.js</span><span class="skill-bar-pct">75%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:75%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Embedded dashboards and web-based charts</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Telly Software</span><span class="skill-bar-pct">80%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:80%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Accounting and business data management, certified</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytical -->
+        <div>
+            <div class="skill-section-title">🧠 Analytical & Product Skills</div>
+            <div class="skills-bar-grid">
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Data Analysis / EDA</span><span class="skill-bar-pct">88%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:88%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Exploratory analysis, pattern recognition, insight generation</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Product Strategy</span><span class="skill-bar-pct">83%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:83%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Product Management FastTrack certified, roadmapping</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Market Analysis</span><span class="skill-bar-pct">80%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:80%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">Competitive research, customer segmentation</div>
+                </div>
+                <div class="skill-bar-card">
+                    <div class="skill-bar-top"><span class="skill-bar-name">UI/UX Design</span><span class="skill-bar-pct">82%</span></div>
+                    <div class="pbar"><div class="pbar-fill" style="width:82%"></div></div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:8px">User-centric design, certified UI/UX practitioner</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools grid -->
+        <div>
+            <div class="skill-section-title">🛠️ Software & Platforms</div>
+            <div class="skill-tools-grid">
+                <div class="tool-card"><div class="tool-icon">🐍</div><div class="tool-name">Python</div><div class="tool-level">Advanced</div></div>
+                <div class="tool-card"><div class="tool-icon">🗄️</div><div class="tool-name">SQL</div><div class="tool-level">Advanced</div></div>
+                <div class="tool-card"><div class="tool-icon">📊</div><div class="tool-name">Power BI</div><div class="tool-level">Proficient</div></div>
+                <div class="tool-card"><div class="tool-icon">📈</div><div class="tool-name">Tableau</div><div class="tool-level">Proficient</div></div>
+                <div class="tool-card"><div class="tool-icon">📝</div><div class="tool-name">Excel</div><div class="tool-level">Advanced</div></div>
+                <div class="tool-card"><div class="tool-icon">⚛️</div><div class="tool-name">React / Next.js</div><div class="tool-level">Intermediate</div></div>
+                <div class="tool-card"><div class="tool-icon">🔧</div><div class="tool-name">Git / GitHub</div><div class="tool-level">Proficient</div></div>
+                <div class="tool-card"><div class="tool-icon">🎨</div><div class="tool-name">UI/UX Tools</div><div class="tool-level">Proficient</div></div>
+            </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div style="margin-bottom:80px">
+            <div class="skill-section-title">🤝 Soft Skills</div>
+            <div class="soft-skills-grid">
+                <div class="soft-chip"><span class="soft-chip-icon">🎯</span><span class="soft-chip-text">Stakeholder Management</span></div>
+                <div class="soft-chip"><span class="soft-chip-icon">🔍</span><span class="soft-chip-text">Analytical Problem Solving</span></div>
+                <div class="soft-chip"><span class="soft-chip-icon">💬</span><span class="soft-chip-text">Cross-Functional Communication</span></div>
+                <div class="soft-chip"><span class="soft-chip-icon">📋</span><span class="soft-chip-text">Requirements Translation</span></div>
+                <div class="soft-chip"><span class="soft-chip-icon">⚡</span><span class="soft-chip-text">Fast Learner</span></div>
+                <div class="soft-chip"><span class="soft-chip-icon">🤝</span><span class="soft-chip-text">Team Collaboration</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>© Shreeji Jansari</p>
+        
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PROJECTS PAGE
+═══════════════════════════════════════════ -->
+<div id="projects" class="page">
+    <div style="padding:20px 0 64px">
+        <div class="page-title">Featured Projects</div>
+        <p style="color:var(--muted);font-size:15px;max-width:500px;line-height:1.7;margin-top:10px">
+            Projects built to solve real problems — combining data analysis, automation, and full-stack development.
+        </p>
+    </div>
+    <div class="proj-grid" style="margin-bottom:80px">
+        <div class="proj-card" onclick="showPage('voicebridge')">
+            <div class="proj-icon">🎤</div>
+            <h3>VoiceBridge</h3>
+            <p>Voice Automation Web App built with Next.js and Web Speech API, enabling real-time speech-to-text with 40+ languages and privacy-first processing. Zero external APIs, 100% client-side.</p>
+            <div>
+                <span class="tag">Next.js</span><span class="tag" style="margin-left:6px">React</span>
+                <span class="tag" style="margin-left:6px">TypeScript</span><span class="tag" style="margin-left:6px">Web Speech API</span>
+            </div>
+            <a class="proj-link">View Details →</a>
+        </div>
+        <div class="proj-card" onclick="showPage('datamgmt')">
+            <div class="proj-icon">📊</div>
+            <h3>Data Management System</h3>
+            <p>Deduplication & Analytics Platform processing 100K+ records with Python, SQL, and Excel integration for identifying and removing duplicates, built during internship at Vnnovate Solution.</p>
+            <div>
+                <span class="tag">Python</span><span class="tag" style="margin-left:6px">SQL</span>
+                <span class="tag" style="margin-left:6px">Power BI</span><span class="tag" style="margin-left:6px">Chart.js</span>
+            </div>
+            <a class="proj-link">View Details →</a>
+        </div>
+    </div>
+    <div class="footer">
+        <p>© Shreeji Jansari</p>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     VOICEBRIDGE DETAIL
+═══════════════════════════════════════════ -->
+<div id="voicebridge" class="page">
+    <a class="back-link" onclick="showPage('projects')">← Back to Projects</a>
+    <div class="project-hero">
+        <div class="project-hero-icon">🎤</div>
+        <h1>VoiceBridge</h1>
+        <p>Voice Automation Web App with Multi-Language Support</p>
+    </div>
+    <div class="proj-detail-grid">
+        <div class="proj-detail-main">
+            <h2>Project Overview</h2>
+            <p>VoiceBridge is a browser-based voice interaction application that leverages the Web Speech API to enable seamless speech-to-text and text-to-speech conversion. Built with Next.js and a strong focus on privacy and accessibility.</p>
+            <p>All processing happens entirely client-side — zero user data is sent to external servers, ensuring complete privacy and compliance with modern data protection standards.</p>
+            <h3>Key Features</h3>
+            <ul>
+                <li>Real-time speech-to-text conversion with 40+ language support</li>
+                <li>Dynamic language switching (from/to) without page reload</li>
+                <li>Adaptive quick phrases that update based on selected language</li>
+                <li>100% client-side processing — zero external APIs required</li>
+                <li>Privacy-first architecture — no user data leaves the device</li>
+                <li>Responsive design with intuitive user interface</li>
+            </ul>
+        </div>
+        <div class="proj-sidebar">
+            <div class="detail-row">
+                <div class="detail-lbl">Project Type</div>
+                <div style="color:var(--text);font-size:14px">Web Application</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-lbl">Technologies</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <span class="tag">Next.js</span><span class="tag">React</span>
+                    <span class="tag">TypeScript</span><span class="tag">Web Speech API</span>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-lbl">Highlights</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <span class="tag">40+ Languages</span><span class="tag">Privacy-First</span>
+                    <span class="tag">Zero Backend</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer" style="margin-top:40px">
+        <p>©  Shreeji Jansari</p></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     DATA MANAGEMENT SYSTEM DETAIL
+═══════════════════════════════════════════ -->
+<div id="datamgmt" class="page">
+    <a class="back-link" onclick="showPage('projects')">← Back to Projects</a>
+    <div class="project-hero">
+        <div class="project-hero-icon">📊</div>
+        <h1>Data Management System</h1>
+        <p>Enterprise Deduplication & Analytics Platform</p>
+    </div>
+    <div class="proj-detail-grid">
+        <div class="proj-detail-main">
+            <h2>Project Overview</h2>
+            <p>An enterprise-level platform designed to process and analyze large-scale datasets, specifically focused on identifying and removing duplicate records. Built during the internship at Vnnovate Solution, this system processed 100K+ records and improved data quality by over 50%.</p>
+            <p>The platform combines automated rule-based deduplication with interactive dashboards for real-time monitoring of data quality metrics and KPI tracking.</p>
+            <h3>Key Features</h3>
+            <ul>
+                <li>Automated rule-based deduplication engine using phone/email matching</li>
+                <li>Processing of 100K+ records efficiently with Python and Pandas</li>
+                <li>Interactive dashboards with Chart.js and Power BI integration</li>
+                <li>KPI tracking: duplicate rate, user activity, data quality score</li>
+                <li>50%+ reduction in manual effort through smart automation</li>
+                <li>Scalable pipeline architecture for large dataset analysis</li>
+            </ul>
+        </div>
+        <div class="proj-sidebar">
+            <div class="detail-row">
+                <div class="detail-lbl">Project Type</div>
+                <div style="color:var(--text);font-size:14px">Enterprise Data Platform</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-lbl">Duration</div>
+                <div style="color:var(--text);font-size:14px">Dec 2025 – Mar 2026</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-lbl">Technologies</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <span class="tag">Python</span><span class="tag">SQL</span>
+                    <span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Excel</span>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-lbl">Impact</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <span class="tag">50%+ Quality ↑</span><span class="tag">100K+ Records</span>
+                    <span class="tag">50% Effort ↓</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer" style="margin-top:40px">
+        <p>©  Shreeji Jansari</p></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════ -->
+<div id="contact" class="page">
+
+    <!-- Header -->
+    <div style="padding:20px 0 52px">
+        <div class="page-title">Get In Touch</div>
+        <p style="color:var(--muted);font-size:15px;max-width:500px;line-height:1.7;margin-top:10px">
+            Whether you have a role to discuss, a project in mind, or just want to connect — I'm happy to hear from you.
+        </p>
+    </div>
+
+    <!-- Intro text -->
+    <div class="contact-intro">
+        <h3>Let's connect</h3>
+        <p>I'm currently seeking full-time roles across software, product, analytics, or operations. I typically respond within 24 hours.</p>
+    </div>
+
+    <!-- Contact Cards Grid -->
+    <div class="contact-cards">
+        <div class="contact-card">
+            <div class="cc-icon">✉️</div>
+            <div>
+                <div class="cc-label">Email</div>
+                <div class="cc-value"><a href="mailto:shreejijansari25@gmail.com">shreejijansari25@gmail.com</a></div>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="cc-icon">📱</div>
+            <div>
+                <div class="cc-label">Phone</div>
+                <div class="cc-value"><a href="tel:+917574000402">+91 7574000402</a></div>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="cc-icon">📍</div>
+            <div>
+                <div class="cc-label">Location</div>
+                <div class="cc-value">Mahesana, Gujarat, India</div>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="cc-icon">💼</div>
+            <div>
+                <div class="cc-label">LinkedIn</div>
+                <div class="cc-value"><a href="https://www.linkedin.com/in/shreeji-jansari-b1324b26b" target="_blank">View Profile →</a></div>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="cc-icon">💻</div>
+            <div>
+                <div class="cc-label">GitHub</div>
+                <div class="cc-value"><a href="https://github.com/shreeji25" target="_blank">View Profile →</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer" style="margin-top:80px">
+        <p>© 2026 Shreeji Jansari · Developer & Problem Solver</p>
+        <div class="footer-links">
+            <a href="mailto:shreejijansari25@gmail.com">📧 Email</a>
+            <a href="tel:+917574000402">📱 Phone</a>
+            <a href="https://www.linkedin.com/in/shreeji-jansari-b1324b26b" target="_blank">💼 LinkedIn</a>
+            <a href="https://github.com/shreeji25" target="_blank">💻 GitHub</a>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const pg = document.getElementById(pageId);
+        if (pg) pg.classList.add('active');
+
+        document.querySelectorAll('.nav-icon').forEach(ic => ic.classList.remove('active'));
+        const map = { home:0, about:1, skills:2, projects:3, contact:4, voicebridge:3, datamgmt:3 };
+        const icons = document.querySelectorAll('.nav-icon');
+        if (icons[map[pageId]]) icons[map[pageId]].classList.add('active');
+
+        window.scrollTo(0,0);
+    }
+
+    function handleFormSubmit() {
+        const btn = event.target;
+        btn.textContent = '✅ Message Sent!';
+        btn.style.background = 'linear-gradient(135deg, #4ade80, #22c55e)';
+        setTimeout(() => {
+            btn.textContent = 'Send Message 🚀';
+            btn.style.background = '';
+        }, 3000);
+    }
+
+    function downloadResume(e) {
+        e.preventDefault();
+        const resumeData = `SHREEJI JANSARI\nshreejijansari25@gmail.com | +91 7574000402 | Mahesana, Gujarat\nLinkedIn: linkedin.com/in/shreeji-jansari-b1324b26b | GitHub: github.com/shreeji25\n\nSUMMARY\nAnalytical and detail-oriented graduate with hands-on experience in SQL, Python, and Excel for data cleaning, analysis, and reporting. Strong foundation in EDA, data visualization, and building dashboards using Power BI/Tableau. Comfortable working cross-functionally, translating requirements into data-driven solutions.\n\nEXPERIENCE\nIntern Data Analyst — Vnnovate Solution, Ahmedabad\nDec 2025 – Present\n• Processed 100K+ records using Python (Pandas), SQL, and Excel to identify/remove duplicates\n• Automated rule-based deduplication (phone/email), reducing manual effort by 50%+\n• Built KPI dashboards using Chart.js / Power BI / Tableau\n• Optimized data pipelines for scalable large-dataset analysis\n\nSKILLS\nProgramming: C++, Python, SQL, Java (Basic), Next.js, React\nData & Tools: Excel, Power BI, Tableau, Pandas, Chart.js, Telly Software\nAnalytical: EDA, Data Analysis, Product Strategy, Market Analysis, Stakeholder Management, UI/UX\n\nEDUCATION\nB.Tech Computer Science with Business Systems — Ganpat University, Mahesana (May 2026)\nHigher Secondary Education — J.M.Chaudhary, Mehsana (May 2022)\n\nLANGUAGES: English (Fluent), Hindi (Native), Gujarati (Native), French (Basic)\nCERTIFICATIONS: UI/UX, Python, Basic Java, Telly Software, Power BI, Product Management FastTrack`;
+
+        const a = document.createElement('a');
+        a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(resumeData);
+        a.download = 'Shreeji_Jansari_Resume.txt';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+</script>
+</body>
+</html>
